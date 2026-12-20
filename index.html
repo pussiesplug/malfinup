@@ -793,5 +793,627 @@ try{
 
 refresh();
 </script>
-</body>
+<!-- MALFIN UP UPDATE 0.2 -->
+<style>
+body{
+ background:
+ radial-gradient(ellipse at 80% 0%,#292e54 0%,transparent 42%),
+ #171b2c;
+ font-family:Arial,sans-serif;
+}
+main{
+ padding:14px 13px 130px;
+}
+header{
+ position:sticky;
+ top:0;
+ z-index:8;
+ padding:12px 0;
+ background:#191e32ed;
+ backdrop-filter:blur(20px);
+}
+.logo{
+ font-size:25px;
+ font-weight:1000;
+ letter-spacing:-1.6px;
+}
+.logo b{
+ color:#ffda59;
+ text-shadow:0 0 18px #ffbf3b44;
+}
+.balance{
+ background:#161c30;
+ border:1px solid #3b4669;
+ box-shadow:inset 0 2px 5px #ffffff08;
+}
+.plus{
+ background:linear-gradient(130deg,#5685ff,#9253f5);
+ border:1px solid #9e9bff;
+}
+nav{
+ background:linear-gradient(145deg,#34446aee,#252b4bee);
+ box-shadow:0 12px 35px #080b20aa;
+ border:1px solid #7689b6;
+ padding:6px;
+ bottom:max(12px,env(safe-area-inset-bottom));
+}
+nav button{
+ font-size:13px;
+ padding:16px 2px;
+}
+nav button.active{
+ border:1px solid #7c8fc1;
+ background:linear-gradient(130deg,#516497,#504e89);
+}
+.mBanner{
+ position:relative;
+ overflow:hidden;
+ border:1px solid #768ed6;
+ border-radius:26px;
+ padding:22px 18px;
+ min-height:190px;
+ background:
+ radial-gradient(circle at 83% 42%,#50d9ff99,transparent 33%),
+ linear-gradient(130deg,#102454,#254a9a 56%,#663aba);
+ box-shadow:0 8px 30px #10163888;
+ isolation:isolate;
+}
+.mBanner:before{
+ content:"";
+ position:absolute;
+ width:205px;
+ height:205px;
+ border:1px solid #ffffff36;
+ border-radius:50%;
+ top:-18px;
+ right:-42px;
+ box-shadow:
+ 0 0 0 20px #ffffff08,
+ 0 0 0 42px #ffffff08,
+ 0 0 0 65px #ffffff08;
+ z-index:-1;
+}
+.mBanner h1{
+ font-size:30px;
+ line-height:.99;
+ letter-spacing:-1.4px;
+ margin:0;
+ font-weight:1000;
+ text-shadow:0 4px 1px #142f6c;
+}
+.mBanner h1 b{color:#ffdc5c}
+.mBanner p{
+ color:#e7edff;
+ font-size:13px;
+ font-weight:bold;
+ margin:13px 0;
+ max-width:60%;
+}
+.mBanner button{
+ background:linear-gradient(110deg,#179cff,#6652f5);
+ padding:13px 21px;
+ border-radius:40px;
+ border:1px solid #9dbaff;
+ box-shadow:0 4px 0 #143a99;
+}
+.mBannerGift{
+ position:absolute;
+ right:7%;
+ top:20%;
+ font-size:clamp(72px,24vw,110px);
+ filter:drop-shadow(0 14px 14px #16205788);
+ animation:mFloat 3s ease-in-out infinite;
+ z-index:-1;
+}
+@keyframes mFloat{
+ 0%,100%{transform:translateY(0) rotate(8deg)}
+ 50%{transform:translateY(-10px) rotate(-5deg)}
+}
+.mSpark{
+ position:absolute;
+ color:#fff;
+ pointer-events:none;
+ animation:mGlow 2s ease-in-out infinite;
+}
+@keyframes mGlow{
+ 50%{opacity:.25;transform:scale(.65)}
+}
+.mTitle{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin:21px 0 13px;
+}
+.mTitle h2{
+ font-size:25px;
+ letter-spacing:-.7px;
+ margin:0;
+}
+.mTitle small{
+ color:#9daac8;
+ font-weight:bold;
+}
+.mGames{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:11px;
+}
+.mGame{
+ position:relative;
+ overflow:hidden;
+ aspect-ratio: .89;
+ border-radius:24px;
+ border:1px solid #ffffff2e;
+ padding:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ isolation:isolate;
+ box-shadow:inset 0 -20px 35px #070d2644;
+}
+.mGame:before{
+ content:"";
+ position:absolute;
+ inset:-30%;
+ background:repeating-conic-gradient(
+ from 20deg,
+ #ffffff10 0deg 12deg,
+ transparent 12deg 26deg
+ );
+ z-index:-1;
+}
+.mGame:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(transparent 49%,#080d2bc9);
+ pointer-events:none;
+}
+.mGameIcon{
+ font-size:clamp(58px,19vw,95px);
+ filter:drop-shadow(0 10px 12px #100a3790);
+ transition:transform .25s;
+ animation:mFloat 4s ease-in-out infinite;
+}
+.mGame:nth-child(even) .mGameIcon{
+ animation-delay:-1.8s;
+}
+.mGame:active .mGameIcon{
+ transform:scale(.87);
+}
+.mGameName{
+ position:absolute;
+ bottom:12px;
+ left:13px;
+ font-size:clamp(16px,5vw,23px);
+ font-weight:1000;
+ color:#fff;
+ letter-spacing:-.6px;
+ text-shadow:0 3px 8px #0008;
+ z-index:2;
+}
+.mBadge{
+ position:absolute;
+ top:10px;
+ left:10px;
+ background:#11182dc9;
+ border:1px solid #ffffff30;
+ backdrop-filter:blur(10px);
+ color:white;
+ border-radius:20px;
+ padding:6px 10px;
+ font-size:10px;
+ z-index:2;
+}
+.mBadge.ready{
+ color:#6cfcba;
+}
+.mHomeHistory{
+ display:flex;
+ gap:8px;
+ overflow-x:auto;
+ scrollbar-width:none;
+ margin:15px 0;
+ align-items:center;
+}
+.mHomeHistory .event{
+ background:linear-gradient(125deg,#293956,#41336b);
+ border-radius:17px;
+ padding:13px;
+}
+.mBack{
+ background:#282f4b;
+ border:1px solid #424e73;
+ padding:11px 15px;
+ border-radius:16px;
+ font-size:14px;
+ margin-bottom:10px;
+}
+.wheelBox{
+ width:min(64vw,265px,35dvh);
+}
+#giftIcon{
+ font-size:clamp(40px,13vw,64px);
+}
+#giftName{font-size:16px}
+#giftPrice{font-size:13px}
+.chance{margin:9px 0}
+.field{padding:10px}
+.primary{padding:15px}
+#upgrade{padding-bottom:30px}
+.mCrystalPanel{
+ background:linear-gradient(150deg,#263858,#242140);
+ padding:17px;
+ border-radius:25px;
+ border:1px solid #50639b;
+}
+.mCrystalGrid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:8px;
+ margin:16px 0;
+}
+.mCrystalCell{
+ aspect-ratio:1;
+ border-radius:16px;
+ background:linear-gradient(140deg,#5669db,#4939a6);
+ border:1px solid #929bff;
+ font-size:27px;
+ box-shadow:0 4px 0 #302677;
+ padding:0;
+}
+.mCrystalCell.open{
+ background:#244b61;
+ border-color:#56edda;
+ box-shadow:none;
+}
+.mCrystalCell.wrong{
+ background:#76394d;
+ border-color:#f38297;
+ box-shadow:none;
+}
+.mCrystalStats{
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ color:#c3cdef;
+ font-size:15px;
+}
+.mCrystalStats b{color:#ffdc63}
+.mCrystalMessage{
+ text-align:center;
+ color:#cdd7ff;
+ min-height:45px;
+ font-size:14px;
+ line-height:1.55;
+}
+.mProfile{
+ display:flex;
+ gap:12px;
+ align-items:center;
+ padding:14px;
+ background:#242c49;
+ border:1px solid #3d496d;
+ border-radius:20px;
+ margin-bottom:14px;
+}
+.mProfile b{
+ display:block;
+ font-size:16px;
+}
+.mProfile small{
+ color:#a6b3d3;
+}
+@media(prefers-reduced-motion:reduce){
+ .mGameIcon,.mBannerGift,.mSpark{
+  animation:none;
+ }
+}
+</style>
+
+<script>
+const mHome=document.createElement("section");
+mHome.id="mHome";
+
+mHome.innerHTML=`
+ <div class="mBanner">
+  <span class="mSpark" style="top:9%;right:12%">✦</span>
+  <span class="mSpark" style="top:18%;right:39%">✧</span>
+  <span class="mSpark" style="bottom:13%;right:12%">✦</span>
+  <div class="mBannerGift">🎁</div>
+  <h1>MALFIN<br><b>FESTIVAL</b></h1>
+  <p>Ежедневный подарок<br>5 000 игровых монет</p>
+  <button id="mDaily" onclick="mClaimDaily()">
+   Забрать →
+  </button>
+ </div>
+
+ <div class="mHomeHistory" id="mRecent"></div>
+
+ <div class="mTitle">
+  <h2>Игры</h2>
+  <small>DEMO</small>
+ </div>
+
+ <div class="mGames" id="mGames"></div>
+`;
+
+$("upgrade").before(mHome);
+
+const mGameList=[
+ ["Апгрейд","⚔️","#ffb326","#a51e23","upgrade"],
+ ["Мины","💣","#387aff","#22119a","soon"],
+ ["Ракетка","🚀","#b259ff","#31126a","soon"],
+ ["Кейсы","🎁","#ff68ab","#5128ad","soon"],
+ ["Кристаллы","💎","#21d7ff","#273fb3","crystals"],
+ ["Шторм","🔮","#f96ee8","#542098","soon"],
+ ["Особняк","🎃","#89cb29","#341b69","soon"],
+ ["Арена","🏆","#fcab28","#b62b52","soon"],
+ ["Магия","🎩","#11cfc6","#104a79","soon"],
+ ["Слияние","✨","#ff6d99","#802b91","soon"]
+];
+
+mGameList.forEach((g,i)=>{
+ const button=document.createElement("button");
+ button.className="mGame";
+ button.style.background=
+ `radial-gradient(circle at 52% 40%,${g[2]},${g[3]} 76%)`;
+
+ button.innerHTML=`
+  <span class="mBadge ${g[4]!=="soon"?"ready":""}">
+   ${g[4]==="soon"?"Скоро":"● Играть"}
+  </span>
+  <span class="mGameIcon">${g[1]}</span>
+  <span class="mGameName">${g[0]}</span>
+ `;
+
+ button.onclick=()=>{
+  if(g[4]==="soon"){
+   toast("Этот режим появится в следующем обновлении");
+   return;
+  }
+  mOpen(g[4]);
+ };
+ $("mGames").appendChild(button);
+});
+
+const mCrystal=document.createElement("section");
+mCrystal.id="crystals";
+mCrystal.className="hidden";
+
+mCrystal.innerHTML=`
+ <button class="mBack"
+ onclick="mOpen('mHome')">← Все игры</button>
+
+ <h2>💎 Кристаллы</h2>
+
+ <div class="mCrystalPanel">
+  <div class="mCrystalStats">
+   <span>Найдено: <b id="mFound">0/8</b></span>
+   <span>Ходы: <b id="mMoves">0</b></span>
+  </div>
+
+  <div class="mCrystalGrid" id="mBoard"></div>
+
+  <div class="mCrystalMessage" id="mMessage">
+   Найди все одинаковые пары подарков.
+  </div>
+
+  <button class="primary" onclick="mStartMemory()">
+   Новая игра
+  </button>
+ </div>
+
+ <p class="note">
+  Найди все 8 пар и получи 2 000 игровых монет.
+  Участие бесплатное.
+ </p>
+`;
+
+$("upgrade").before(mCrystal);
+
+const mBack=document.createElement("button");
+mBack.className="mBack";
+mBack.textContent="← Все игры";
+mBack.onclick=()=>mOpen("mHome");
+$("upgrade").prepend(mBack);
+
+const mNav=document.querySelector("nav");
+mNav.innerHTML=`
+ <button class="active" onclick="mOpen('mHome')">
+  Игры
+ </button>
+ <button onclick="mOpen('catalog')">
+  Подарки
+ </button>
+ <button onclick="mOpen('inventory')">
+  Инвентарь
+ </button>
+ <button onclick="mOpen('bonus')">
+  Бонусы
+ </button>
+`;
+
+function mOpen(id){
+ if(spinning)return;
+
+ ["mHome","upgrade","catalog",
+ "inventory","bonus","crystals"].forEach(name=>{
+  $(name).classList.toggle("hidden",name!==id);
+ });
+
+ let selected={
+  mHome:0,
+  upgrade:0,
+  crystals:0,
+  catalog:1,
+  inventory:2,
+  bonus:3
+ }[id];
+
+ Array.from(mNav.children).forEach((button,i)=>{
+  button.classList.toggle("active",i===selected);
+ });
+
+ refresh();
+ mUpdateHome();
+ window.scrollTo(0,0);
+
+ try{
+  const back=window.Telegram?.WebApp?.BackButton;
+  if(id==="mHome")back?.hide();
+  else back?.show();
+ }catch{}
+}
+
+page=function(id){
+ mOpen(id);
+};
+
+function mUpdateHome(){
+ $("mRecent").innerHTML=
+ '<span class="historyLabel">✦ МОИ ИГРЫ</span>';
+
+ if(!state.history.length){
+  $("mRecent").innerHTML+=
+  '<div class="event">Результатов пока нет</div>';
+ }
+
+ state.history.slice(0,8).forEach(h=>{
+  const g=gifts[h.index];
+  $("mRecent").innerHTML+=`
+   <div class="event">
+    ${g.icon}
+    <span class="${h.win?"success":"fail"}">
+     ${h.win?"✓ "+fmt(g.price):"−"+fmt(h.amount)}
+     ₽
+    </span>
+   </div>`;
+ });
+
+ const today=new Date().toDateString();
+ const claimed=state.daily===today;
+
+ $("mDaily").disabled=claimed;
+ $("mDaily").textContent=
+ claimed?"✓ Получено":"Забрать →";
+}
+
+function mClaimDaily(){
+ const today=new Date().toDateString();
+
+ if(state.daily===today){
+  toast("Сегодня подарок уже получен");
+  return;
+ }
+
+ state.daily=today;
+ state.balance+=5000;
+
+ save();
+ refresh();
+ mUpdateHome();
+
+ toast("🎁 Получено 5 000 монет!");
+ navigator.vibrate?.(80);
+}
+
+let mCards=[];
+let mFirst=null;
+let mLocked=false;
+let mPairs=0;
+let mSteps=0;
+let mRound=0;
+
+function mStartMemory(){
+ mRound++;
+ mFirst=null;
+ mLocked=false;
+ mPairs=0;
+ mSteps=0;
+
+ const icons=["💎","👑","🎁","🧸","💍","🐸","🔮","🌹"];
+ mCards=[...icons,...icons];
+
+ for(let i=mCards.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [mCards[i],mCards[j]]=[mCards[j],mCards[i]];
+ }
+
+ $("mBoard").innerHTML="";
+ $("mFound").textContent="0/8";
+ $("mMoves").textContent="0";
+ $("mMessage").textContent="Найди одинаковые пары подарков.";
+
+ mCards.forEach((icon,index)=>{
+  const cell=document.createElement("button");
+  cell.className="mCrystalCell";
+  cell.textContent="✦";
+  cell.onclick=()=>mFlip(index,cell);
+  $("mBoard").appendChild(cell);
+ });
+}
+
+function mFlip(index,cell){
+ if(mLocked||cell.classList.contains("open"))return;
+
+ cell.classList.add("open");
+ cell.textContent=mCards[index];
+
+ if(!mFirst){
+  mFirst={index,cell};
+  return;
+ }
+
+ mSteps++;
+ $("mMoves").textContent=mSteps;
+
+ const previous=mFirst;
+ mFirst=null;
+
+ if(mCards[previous.index]===mCards[index]){
+  mPairs++;
+  $("mFound").textContent=mPairs+"/8";
+  $("mMessage").textContent="✨ Пара найдена!";
+
+  if(mPairs===8){
+   state.balance+=2000;
+   save();
+   refresh();
+
+   $("mMessage").textContent=
+   "🎉 Победа! Получено 2 000 монет.";
+   toast("💎 +2 000 монет");
+   navigator.vibrate?.([70,60,100]);
+  }
+ }else{
+  mLocked=true;
+  const round=mRound;
+
+  cell.classList.add("wrong");
+  previous.cell.classList.add("wrong");
+
+  setTimeout(()=>{
+   if(round!==mRound)return;
+
+   [cell,previous.cell].forEach(el=>{
+    el.classList.remove("open","wrong");
+    el.textContent="✦";
+   });
+
+   $("mMessage").textContent="Попробуй другую пару!";
+   mLocked=false;
+  },750);
+ }
+}
+
+const mProfile=document.createElement("div");
+mProfile.className="mProfile";
+
+const mUser=window.Telegram?.WebApp?.initDataUnsafe?.user;
+
+mProfile.innerHTML=`
+ <span style="font-size:36px">👤</span>
+ <div>
+  <b id="mUserName"></b></body>
 </html>
